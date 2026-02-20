@@ -1,0 +1,160 @@
+.navbar-lex {
+  width: 100% !important;
+  padding: 1.5rem 0 !important;
+  background: transparent !important;
+  position: relative !important;
+  z-index: 1000 !important;
+}
+
+.full-width-container {
+  display: flex !important;
+  justify-content: flex-end !important;
+  padding-right: 5% !important;
+  max-width: none !important;
+  position: relative !important;
+}
+
+.navbar-toggler {
+  border: 2px solid rgba(255, 255, 255, 0.5) !important;
+  background-color: transparent !important;
+  padding: 8px 12px !important;
+  border-radius: 5px !important;
+  display: none;
+  margin-left: auto !important;
+}
+
+.navbar-toggler:focus {
+  outline: none !important;
+  box-shadow: 0 0 0 2px rgba(74, 0, 224, 0.5) !important;
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='white' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E") !important;
+  width: 1.5em !important;
+  height: 1.5em !important;
+}
+
+/* Desktop styles */
+.navbar-nav {
+  flex-direction: row !important;
+  align-items: center !important;
+  margin-left: auto !important;
+  width: auto !important;
+}
+
+.navbar-lex .nav-link {
+  color: white !important;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-left: 25px !important;
+  text-transform: uppercase;
+  padding: 0.5rem 0 !important;
+  white-space: nowrap !important;
+  text-align: right !important;
+}
+
+.btn-contacto-oval {
+  background-color: #4a00e0 !important;
+  color: white !important;
+  padding: 8px 25px !important;
+  border-radius: 50px !important;
+  margin-left: 25px !important;
+  display: inline-block !important;
+  text-decoration: none !important;
+  text-align: center !important;
+}
+
+.btn-contacto-oval:hover {
+  background-color: #5f1aff !important;
+  color: white !important;
+}
+
+/* --- Mobile styles --- */
+@media (max-width: 991px) {
+  .navbar-toggler {
+    display: block !important;
+    border-color: white !important;
+    background-color: rgba(74, 0, 224, 0.2) !important;
+    backdrop-filter: blur(5px);
+    margin-right: 0 !important;
+  }
+
+  .full-width-container {
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding-right: 5% !important;
+    padding-left: 5% !important;
+  }
+
+  .navbar-lex {
+    background: linear-gradient(to bottom, rgba(0,0,0,0.4), transparent) !important;
+    padding: 1rem 0 !important;
+  }
+
+  .navbar-collapse {
+    position: absolute !important;
+    top: 100% !important;
+    right: 5% !important;
+    left: auto !important;
+    width: 280px !important;
+    background: rgba(18, 18, 18, 0.95) !important;
+    backdrop-filter: blur(10px);
+    border-radius: 12px !important;
+    padding: 1rem 0 !important;
+    margin-top: 0.5rem !important;
+    border: 1px solid #4a00e0 !important;
+    box-shadow: 0 10px 30px rgba(74, 0, 224, 0.3) !important;
+    z-index: 9999 !important;
+  }
+
+  .navbar-collapse.collapse:not(.show) {
+    display: none !important;
+  }
+
+  .navbar-collapse.show {
+    display: block !important;
+  }
+
+  .navbar-nav {
+    flex-direction: column !important;
+    width: 100% !important;
+    margin: 0 !important;
+    align-items: flex-end !important;
+  }
+
+  .navbar-lex .nav-link {
+    margin: 0 !important;
+    padding: 12px 20px !important;
+    text-align: right !important;
+    width: 100% !important;
+    border-bottom: 1px solid #333 !important;
+    font-size: 0.9rem !important;
+    color: white !important;
+  }
+
+  .navbar-lex .nav-link:last-child {
+    border-bottom: none !important;
+  }
+
+  .btn-contacto-oval {
+    margin: 8px 20px !important;
+    padding: 10px 20px !important;
+    text-align: center !important;
+    background-color: #4a00e0 !important;
+    border-radius: 50px !important;
+    width: auto !important;
+    align-self: flex-end !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar-collapse {
+    width: 240px !important;
+    right: 3% !important;
+  }
+  
+  .navbar-lex .nav-link {
+    font-size: 0.8rem !important;
+    padding: 10px 15px !important;
+  }
+}
