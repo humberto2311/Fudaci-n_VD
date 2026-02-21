@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { useNavigate } from 'react-router-dom';
 import { Canvas } from '@react-three/fiber';
 import { Sparkles, Shadow, Billboard, OrbitControls, Text } from '@react-three/drei'; // OrbitControls incluido
 import { LayerMaterial, Depth } from 'lamina';
@@ -25,57 +26,67 @@ export default function Sphere() {
 }
 
 // Componente interno para la esfera
-const SphereItem = ({ size = 1, amount = 50, color = 'white', emissive, glow, ...props }) => (
-  <mesh {...props}>
-    {/* Esfera con puntos */}
-    <points>
-      <sphereGeometry args={[size, 64, 64]} />
-      <meshPhysicalMaterial 
-        roughness={0} 
-        color={color} 
-        emissive={emissive || color} 
-        envMapIntensity={0.2}
-        transparent
-        opacity={0.8}
+const SphereItem = ({ size = 1, amount = 50, color = 'white', emissive, glow, ...props }) => {
+  const navigate = useNavigate(); // Añade el hook de navegación
+
+  const handleClick = () => {
+    navigate('/Chat'); // Función para navegar a la ruta Chat
+  };
+
+  return (
+    <mesh {...props}>
+      {/* Esfera con puntos */}
+      <points>
+        <sphereGeometry args={[size, 64, 64]} />
+        <meshPhysicalMaterial 
+          roughness={0} 
+          color={color} 
+          emissive={emissive || color} 
+          envMapIntensity={0.2}
+          transparent
+          opacity={0.8}
+        />
+        <pointsMaterial 
+          color={color} 
+          size={0.02}
+          sizeAttenuation={true}
+          transparent 
+          opacity={0.8}
+        />
+      </points>
+      
+      {/* Texto IA dentro de la esfera - AHORA CLICKEABLE */}
+      <Text
+        fontSize={size * 0.6}
+        color="#3100A5"
+        anchorX="center"
+        anchorY="middle"
+        position={[0, 0, 0]}
+        outlineWidth={0.05}
+        outlineColor="white"
+        material-toneMapped={false}
+        onClick={handleClick} // Añade el evento onClick
+        style={{ cursor: 'pointer' }} // Cambia el cursor al pasar sobre el texto
+      >
+        IA
+      </Text>
+      
+      {/* Ramificaciones */}
+      <NeuralConnections 
+        count={25}
+        radius={size * 2.2}
+        color="#00ffaa"
+        nodeSize={0.08}
+        lineOpacity={0.25}
       />
-      <pointsMaterial 
-        color={color} 
-        size={0.02}
-        sizeAttenuation={true}
-        transparent 
-        opacity={0.8}
-      />
-    </points>
-    
-    {/* Texto IA dentro de la esfera */}
-    <Text
-      fontSize={size * 0.6}
-      color="#3100A5"
-      anchorX="center"
-      anchorY="middle"
-      position={[0, 0, 0]}
-      outlineWidth={0.05}
-      outlineColor="white"
-      material-toneMapped={false}
-    >
-      IA
-    </Text>
-    
-    {/* Ramificaciones */}
-    <NeuralConnections 
-      count={25}
-      radius={size * 2.2}
-      color="#00ffaa"
-      nodeSize={0.08}
-      lineOpacity={0.25}
-    />
-    
-    {/* Efectos existentes */}
-    <Glow scale={size * 1.2} near={-25} color={glow || emissive || color} />
-    <Sparkles count={amount} scale={size * 2} size={6} speed={0.4} />
-    <Shadow rotation={[-Math.PI / 2, 0, 0]} scale={size * 1.5} position={[0, -size, 0]} color="black" opacity={1} />
-  </mesh>
-);
+      
+      {/* Efectos existentes */}
+      <Glow scale={size * 1.2} near={-25} color={glow || emissive || color} />
+      <Sparkles count={amount} scale={size * 2} size={6} speed={0.4} />
+      <Shadow rotation={[-Math.PI / 2, 0, 0]} scale={size * 1.5} position={[0, -size, 0]} color="black" opacity={1} />
+    </mesh>
+  );
+};
 
 // Componente Glow
 const Glow = ({ color, scale = 0.5, near = -2, far = 1.4 }) => (
